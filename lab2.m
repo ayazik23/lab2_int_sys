@@ -4,15 +4,21 @@ rng(7);
 X = linspace(0,1,20);
 d = (1 + 0.6*sin(2*pi*X/0.7) + 0.3*sin(2*pi*X))/2;
 
+%Hidden layer
 H = 8;
 W = randn(H, size(X,1));
+
+%Output layer
 b = randn(H,1);
 V = 0.3*randn(1,H);
 c = 0;
+
+%Training param.
 eta = 0.02;
 maxEpochs = 100000;
 loss = zeros(1,maxEpochs);
 
+%Training
 for epoch = 1:maxEpochs
     for i = 1:size(X,2)
 
@@ -45,7 +51,7 @@ disp('Hidden biases:'); disp(b);
 disp('Output weights:'); disp(V);
 disp('Output bias:'); disp(c);
 
-
+%Test
 xTest = linspace(0,1,201);
 dTest = (1 + 0.6*sin(2*pi*xTest/0.7) + 0.3*sin(2*pi*xTest))/2;
 yTest = V*tanh(W*xTest + b) + c;
